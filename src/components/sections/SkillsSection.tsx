@@ -1,10 +1,22 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { skills, storySections } from "@/content/site";
 import { SectionHeader } from "@/components/section/SectionHeader";
+import { shouldShowSkillsSpline } from "@/lib/hero-config";
 import { cn } from "@/lib/utils";
+
+const SkillsSplineLazy = dynamic(
+  () => import("@/components/skills/SkillsSpline").then((m) => m.SkillsSpline),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="mt-14 h-[min(420px,55vh)] min-h-[300px] animate-pulse rounded-[2rem] bg-foreground/5" />
+    ),
+  },
+);
 
 function SkillTile({
   name,
@@ -85,7 +97,23 @@ export function SkillsSection() {
           title={storySections.skills.title}
           subtitle={storySections.skills.subtitle}
         />
-        <div className={cn("mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3", "[perspective:1200px]")}>
+
+        {shouldShowSkillsSpline() && (
+          <>
+            <SkillsSplineLazy />
+            <p className="mt-4 text-center text-[11px] text-foreground/40">
+              Interactive 3D tech stack — build logos & devices in Spline, then paste the scene URL.
+            </p>
+          </>
+        )}
+
+        <div
+          className={cn(
+            "grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
+            shouldShowSkillsSpline() ? "mt-14" : "mt-16",
+            "[perspective:1200px]",
+          )}
+        >
           {skills.map((s, i) => (
             <SkillTile key={s.name} name={s.name} category={s.category} index={i} />
           ))}

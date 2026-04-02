@@ -2,14 +2,11 @@
 
 import Spline from "@splinetool/react-spline";
 import type { Application } from "@splinetool/runtime";
-import { getSplineSceneUrl } from "@/lib/hero-config";
+import { getHeroChipsSceneUrl } from "@/lib/hero-config";
 
-type HeroSplineProps = {
-  onLoaded?: () => void;
-};
-
-export function HeroSpline({ onLoaded }: HeroSplineProps) {
-  const scene = getSplineSceneUrl();
+/** Legacy full-bleed Spline — prefer `HeroSplineChips` in split hero layout */
+export function HeroSpline({ onLoaded }: { onLoaded?: () => void }) {
+  const scene = getHeroChipsSceneUrl();
   if (!scene) return null;
 
   return (
