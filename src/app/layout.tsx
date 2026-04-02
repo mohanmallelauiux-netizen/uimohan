@@ -8,6 +8,7 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CinematicGrain } from "@/components/ambient/CinematicGrain";
 import { site } from "@/content/site";
+import { getMetadataBase, getPublicSiteUrl } from "@/lib/site-url";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -15,10 +16,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohanreddy.dev";
+const baseUrl = getPublicSiteUrl();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: getMetadataBase(),
   title: {
     default: `${site.name} — ${site.role}`,
     template: `%s · ${site.name}`,

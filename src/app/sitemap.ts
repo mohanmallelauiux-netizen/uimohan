@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohanreddy.dev";
+const base = getPublicSiteUrl();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

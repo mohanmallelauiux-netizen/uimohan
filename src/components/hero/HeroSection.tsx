@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { site } from "@/content/site";
+import { SplineErrorBoundary } from "@/components/ui/SplineErrorBoundary";
 import { shouldUseHeroSplineChips } from "@/lib/hero-config";
 import { easeOutExpo, staggerContainer, staggerItem } from "@/lib/motion";
 
@@ -106,7 +107,13 @@ export function HeroSection() {
           style={{ y: chipsParallax, scale: chipsScale }}
           className="relative lg:col-span-6 xl:col-span-5"
         >
-          {shouldUseHeroSplineChips() ? <HeroSplineChips /> : <HeroChipsFallback />}
+          {shouldUseHeroSplineChips() ? (
+            <SplineErrorBoundary fallback={<HeroChipsFallback />}>
+              <HeroSplineChips />
+            </SplineErrorBoundary>
+          ) : (
+            <HeroChipsFallback />
+          )}
         </motion.div>
       </div>
 

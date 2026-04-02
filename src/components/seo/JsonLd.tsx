@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
 export function JsonLd() {
   const data = {
@@ -7,7 +8,7 @@ export function JsonLd() {
     name: site.name,
     jobTitle: site.role,
     description: site.description,
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mohanreddy.dev",
+    url: getPublicSiteUrl(),
     email: site.email,
     knowsAbout: [
       "React",
